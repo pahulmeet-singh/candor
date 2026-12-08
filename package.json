@@ -1,59 +1,16 @@
 {
-  "name": "candor-interview-ai",
+  "name": "ai-mock-interview",
   "version": "1.0.0",
   "private": true,
-  "description": "Candor: an AI mock interview platform built with Next.js App Router, Prisma, Supabase and Gemini (INT257).",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "description": "AI Mock Interview Platform: Next.js (App Router) + Express + Supabase + Gemini",
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "test": "tsx --tsconfig jsconfig.json --test \"tests/*.test.js\"",
-    "test:integration": "tsx --tsconfig jsconfig.json --conditions=react-server --test --test-concurrency=1 \"tests/integration/*.test.js\"",
-    "test:db:migrate": "tsx --tsconfig jsconfig.json tests/integration/migrate.js",
-    "test:e2e": "playwright test",
-    "test:e2e:browser": "playwright install chromium",
-    "postinstall": "prisma generate && node scripts/copy-mediapipe-wasm.mjs",
-    "db:migrate": "prisma migrate dev",
-    "db:deploy": "prisma migrate deploy",
-    "db:seed": "prisma db seed",
-    "db:reset": "prisma migrate reset && prisma db seed",
-    "db:studio": "prisma studio"
-  },
-  "dependencies": {
-    "@auth/prisma-adapter": "2.11.3",
-    "@mediapipe/tasks-vision": "~0.10.14",
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
-    "@radix-ui/react-dialog": "^1.1.15",
-    "@radix-ui/react-dropdown-menu": "^2.1.16",
-    "@radix-ui/react-label": "^2.1.7",
-    "@supabase/supabase-js": "^2.118.0",
-    "bcryptjs": "^3.0.3",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "lucide-react": "^1.0.0",
-    "next": "^16.4.3",
-    "next-auth": "5.0.0-beta.32",
-    "pg": "^8.16.3",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "server-only": "^0.0.1",
-    "sonner": "^2.0.8",
-    "tailwind-merge": "^3.6.0",
-    "zod": "^4.6.7"
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n api,web -c yellow,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "test": "npm --prefix server test && npm --prefix client test",
+    "build": "npm --prefix client run build",
+    "smoke": "npm --prefix server run smoke"
   },
   "devDependencies": {
-    "@playwright/test": "^1.63.0",
-    "@tailwindcss/postcss": "^4.3.3",
-    "dotenv": "^17.0.0",
-    "eslint": "^9.39.0",
-    "eslint-config-next": "^16.4.3",
-    "prisma": "^7.10.1",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.20.0"
+    "concurrently": "^10.0.6"
   }
 }
