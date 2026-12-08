@@ -11,6 +11,7 @@
     "smoke": "npm --prefix server run smoke"
   },
   "devDependencies": {
+    "next": "^16.5.1",
     "concurrently": "^10.0.6"
   }
 }
